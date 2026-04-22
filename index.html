@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express Mart Inventory App - Demo Deck</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/white.css">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { color: #2c3e50; }
+        .reveal .slides section { text-align: left; }
+        .reveal .center { text-align: center; }
+        .reveal .right { text-align: right; }
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            border: 20px solid #333;
+            border-radius: 40px;
+            background: white;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
+            overflow: hidden;
+        }
+        .nav-bar {
+            background: #007AFF;
+            color: white;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+            margin: -15px -15px 15px -15px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .btn-primary {
+            background: #007AFF;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px 5px;
+            display: inline-block;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            margin: 5px;
+            font-size: 12px;
+        }
+        .item-row {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #007AFF;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .stat-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .problem { color: #dc3545; font-weight: bold; }
+        .solution { color: #28a745; font-weight: bold; }
+        .workflow-step {
+            background: #f8f9fa;
+            border-left: 4px solid #007AFF;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid #007AFF;
+        }
+        .cost-comparison {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .cost-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            min-width: 200px;
+        }
+        .cost-current { background: #ffebee; border: 2px solid #dc3545; }
+        .cost-new { background: #e8f5e8; border: 2px solid #28a745; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Title Slide -->
+            <section class="center">
+                <h1>📱 HSO Express Mart Inventory</h1>
+                <h3>Simple iPhone App for Internal Operations</h3>
+                <p><strong>FSM-Controlled Solution • Zero Training Required</strong></p>
+                <p style="margin-top: 50px; color: #666;">
+                    Internal Demo Presentation<br>
+                    April 21, 2026
+                </p>
+            </section>
+
+            <!-- Problem Statement -->
+            <section>
+                <h2>🚨 Current HSO Inventory Challenge</h2>
+                
+                <div class="workflow-step problem">
+                    <h4>Outsourced Service Limitations:</h4>
+                    <ul>
+                        <li><strong>High Operational Cost:</strong> $2,500-5,000+ per store audit</li>
+                        <li><strong>Scheduling Dependencies:</strong> 2-4 week wait times</li>
+                        <li><strong>Limited FSM Control:</strong> No real-time visibility into our operations</li>
+                        <li><strong>Inconsistent Standards:</strong> Variable quality across our store network</li>
+                        <li><strong>External Dependency:</strong> Can't audit on our schedule</li>
+                    </ul>
+                </div>
+
+                <div class="stat-box problem">
+                    <h3>Annual HSO Cost: $30,000-60,000</h3>
+                    <p>For 12+ Express Mart locations with quarterly audits</p>
+                </div>
+            </section>
+
+            <!-- Solution Overview -->
+            <section>
+                <h2>✅ FSM Internal Solution: Simple iPhone App</h2>
+                
+                <div class="workflow-step solution">
+                    <h4>HSO Employee-Operated System (FSM Managed):</h4>
+                    <ul>
+                        <li><strong>Zero Training Required:</strong> iPhone interface HSO employees already know</li>
+                        <li><strong>On-Demand Audits:</strong> FSM schedules any store, any time</li>
+                        <li><strong>Instant FSM Visibility:</strong> Real-time results to management</li>
+                        <li><strong>Standardized Process:</strong> Consistent across all Express Mart locations</li>
+                        <li><strong>Full FSM Control:</strong> Internal operation, no external vendors</li>
+                    </ul>
+                </div>
+
+                <div class="stat-box solution">
+                    <h3>ROI: 3-6 months</h3>
+                    <p>Internal cost elimination + operational control</p>
+                </div>
+            </section>
+
+            <!-- User Flow Overview -->
+            <section>
+                <h2>👤 Simplified HSO Employee Workflow</h2>
+                
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="flex: 1;">
+                        <div class="workflow-step">
+                            <h4>1. 🏪 Open iPhone App</h4>
+                            <p><strong>Zero training:</strong> HSO employee opens familiar iPhone app, selects store</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>2. 📱 Scan & Go</h4>
+                            <p><strong>3 seconds per item:</strong> Scan barcode, tap quantity, next item</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>3. 📤 Auto-Send to FSM</h4>
+                            <p><strong>Instant results:</strong> CSV automatically delivered to FSM management</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: #e8f5e8; padding: 20px; border-radius: 8px; margin-top: 30px;">
+                    <h4 style="color: #28a745; margin: 0 0 10px;">🎯 FSM Management Benefits:</h4>
+                    <p>• <strong>Real-time visibility</strong> into all Express Mart inventory<br>
+                    • <strong>Standardized process</strong> across HSO operations<br>
+                    • <strong>Immediate data</strong> for operational decisions</p>
+                </div>
+            </section>
+
+            <!-- UI Mockup: Start Screen -->
+            <section>
+                <h2>📱 UI Flow: App Start Screen</h2>
+                
+                <div style="display: flex; align-items: flex-start; gap: 40px;">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="nav-bar">Express Inventory</div>
+                            
+                            <h3 style="text-align: center; margin: 20px 0;">Welcome, John</h3>
+                            
+                            <div class="stat-box">
+                                <strong>Recent Activity</strong><br>
+                                Last audit: Express Mart #3<br>
+                                March 15, 2026
+                            </div>
+                            
+                            <button class="btn-primary" style="width: 100%; margin: 20px 0; padding: 20px;">
+                                🏪 Start New Audit
+                            </button>
+                            
+                            <h4 style="margin: 20px 0 10px;">Recent Audits</h4>
+                            
+                            <div class="item-row">
+                                <strong>Express Mart #3</strong><br>
+                                <small>March 15 • 247 items • Complete</small>
+                            </div>
+                            
+                            <div class="item-row">
+                                <strong>Express Mart #1</strong><br>
+                                <small>March 8 • 189 items • Complete</small>
+                            </div>
+                            
+                            <button class="btn-secondary" style="width: 100%; margin-top: 20px;">
+                                📈 View All Reports
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>Start Screen Features:</h3>
+                        <ul>
+                            <li><strong>Personal Dashboard</strong> - Employee sees their audit history</li>
+                            <li><strong>Quick Start</strong> - One tap to begin new audit</li>
+                            <li><strong>Recent Activity</strong> - Track completed audits</li>
+                            <li><strong>Report Access</strong> - Review past audit results</li>
+                            <li><strong>Simple Interface</strong> - Minimal training required</li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 30px;">Key Benefits:</h4>
+                        <p>✅ Familiar iPhone interface<br>
+                        ✅ No complex training needed<br>
+                        ✅ Personal accountability tracking</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI Mockup: New Audit Setup -->
+            <section>
+                <h2>🏪 UI Flow: New Audit Setup</h2>
+                
+                <div style="display: flex; align-items: flex-start; gap: 40px;">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="nav-bar">← New Audit Setup</div>
+                            
+                            <h3 style="margin: 15px 0;">Store Information</h3>
+                            
+                            <input class="input-field" value="Express Mart #5" placeholder="Store Name">
+                            <input class="input-field" value="EM005" placeholder="Store ID">
+                            
+                            <h4 style="margin: 20px 0 10px;">Quick Select Store:</h4>
+                            <button class="btn-secondary" style="width: 100%; margin: 5px 0; text-align: left;">
+                                📍 Express Mart #1 (EM001)
+                            </button>
+                            <button class="btn-secondary" style="width: 100%; margin: 5px 0; text-align: left; background: #007AFF; color: white;">
+                                📍 Express Mart #5 (EM005) ✓
+                            </button>
+                            
+                            <h3 style="margin: 20px 0 10px;">Employee</h3>
+                            <input class="input-field" value="John Maberry" placeholder="Your Name">
+                            
+                            <div style="background: #f0f0f0; padding: 10px; border-radius: 6px; margin: 15px 0;">
+                                <strong>Date:</strong> April 21, 2026<br>
+                                <strong>Time:</strong> 2:15 PM
+                            </div>
+                            
+                            <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 15px;">
+                                ▶️ Start Audit Session
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>Audit Setup Features:</h3>
+                        <ul>
+                            <li><strong>Store Quick-Select</strong> - Pre-configured Express Mart locations</li>
+                            <li><strong>Employee Tracking</strong> - Audit attribution and accountability</li>
+                            <li><strong>Auto-Timestamping</strong> - Automatic date/time capture</li>
+                            <li><strong>Validation</strong> - Required fields prevent incomplete audits</li>
+                            <li><strong>Familiar UI</strong> - Standard iOS input patterns</li>
+                        </ul>
+                        
+                        <div class="workflow-step">
+                            <h4>Business Logic:</h4>
+                            <p>• Pre-populated store list eliminates data entry errors<br>
+                            • Employee name links audit to specific person<br>
+                            • Automatic timestamp provides audit trail<br>
+                            • Validation ensures complete setup before starting</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI Mockup: Active Scanning -->
+            <section>
+                <h2>📷 UI Flow: Active Scanning Interface</h2>
+                
+                <div style="display: flex; align-items: flex-start; gap: 40px;">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="nav-bar">📱 Express Mart #5 - Active Audit</div>
+                            
+                            <div class="stat-box">
+                                <strong>Progress: 47 items scanned</strong><br>
+                                Total Quantity: 312 units
+                            </div>
+                            
+                            <h4 style="margin: 15px 0 5px;">🔍 Scan or Enter UPC:</h4>
+                            <input class="input-field" value="012345678901" placeholder="UPC Code" style="font-family: monospace; font-size: 18px;">
+                            
+                            <div style="background: #e3f2fd; padding: 10px; border-radius: 6px; margin: 10px 0;">
+                                <strong>Product Found:</strong> Coca-Cola 12oz<br>
+                                <small>Brand: Coca-Cola • Category: Beverages</small>
+                            </div>
+                            
+                            <h4 style="margin: 15px 0 5px;">Quantity:</h4>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0;">
+                                <button class="btn-secondary">1</button>
+                                <button class="btn-secondary">2</button>
+                                <button class="btn-secondary">5</button>
+                                <button class="btn-secondary" style="background: #007AFF; color: white;">12</button>
+                                <button class="btn-secondary">24</button>
+                                <button class="btn-secondary">50</button>
+                            </div>
+                            
+                            <input class="input-field" value="12" placeholder="Custom Quantity" style="width: 80px; text-align: center; display: inline-block;">
+                            
+                            <button class="btn-primary" style="width: 100%; margin: 15px 0; padding: 15px;">
+                                ➕ Add Item (12 units)
+                            </button>
+                            
+                            <div style="display: flex; gap: 10px;">
+                                <button class="btn-secondary" style="flex: 1;">📝 Manual Entry</button>
+                                <button class="btn-secondary" style="flex: 1;">📋 View Items</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>🔥 Key Scanning Features:</h3>
+                        <ul>
+                            <li><strong>Bluetooth Scanner</strong> - Phone case scanner for one-handed operation</li>
+                            <li><strong>Product Recognition</strong> - Auto-lookup from catalog</li>
+                            <li><strong>Quick Quantity Entry</strong> - Common amounts as buttons</li>
+                            <li><strong>Real-time Progress</strong> - Running count of scanned items</li>
+                            <li><strong>Manual Fallback</strong> - Type UPC if scanner fails</li>
+                        </ul>
+                        
+                        <div class="workflow-step">
+                            <h4>⚡ Optimized for Speed:</h4>
+                            <p><strong>3-Second Target:</strong><br>
+                            1. Scan UPC (1 sec)<br>
+                            2. Select quantity (1 sec)<br>
+                            3. Add item (1 sec)</p>
+                            
+                            <p><strong>One-handed operation</strong> with phone case scanner leaves other hand free for handling products.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI Mockup: Items List -->
+            <section>
+                <h2>📋 UI Flow: Items List & Review</h2>
+                
+                <div style="display: flex; align-items: flex-start; gap: 40px;">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="nav-bar">← Items List (47 items)</div>
+                            
+                            <div class="item-row">
+                                <strong>Coca-Cola 12oz</strong> <span style="float: right;"><strong>Qty: 12</strong></span><br>
+                                <small>UPC: 012345678901 • Scanned: 2:17 PM</small>
+                            </div>
+                            
+                            <div class="item-row">
+                                <strong>Pepsi 12oz</strong> <span style="float: right;"><strong>Qty: 8</strong></span><br>
+                                <small>UPC: 012345678902 • Scanned: 2:16 PM</small>
+                            </div>
+                            
+                            <div class="item-row">
+                                <strong>Snickers Bar</strong> <span style="float: right; color: #ff9800;"><strong>Qty: 125</strong></span><br>
+                                <small>UPC: 028400000009 • Scanned: 2:15 PM</small><br>
+                                <small style="color: #ff9800;">⚠️ High quantity - verify count</small>
+                            </div>
+                            
+                            <div class="item-row">
+                                <strong>Red Bull 8.4oz</strong> <span style="float: right;"><strong>Qty: 24</strong></span><br>
+                                <small>UPC: 050000000005 • Scanned: 2:14 PM</small>
+                            </div>
+                            
+                            <div class="stat-box">
+                                <strong>Summary</strong><br>
+                                Total Items: 47 • Total Quantity: 312<br>
+                                Unique Products: 45 • Avg Qty: 6.6
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="btn-secondary" style="flex: 1;">✏️ Edit</button>
+                                <button class="btn-secondary" style="flex: 1;">🗑️ Remove</button>
+                                <button class="btn-primary" style="flex: 1;">📤 Export</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>📋 Items Management:</h3>
+                        <ul>
+                            <li><strong>Real-time List</strong> - All scanned items with timestamps</li>
+                            <li><strong>Smart Validation</strong> - Flags unusual quantities</li>
+                            <li><strong>Edit Capabilities</strong> - Modify quantities, remove items</li>
+                            <li><strong>Summary Statistics</strong> - Running totals and averages</li>
+                            <li><strong>Swipe Actions</strong> - Quick edit/delete gestures</li>
+                        </ul>
+                        
+                        <div class="workflow-step">
+                            <h4>🔍 Quality Control Features:</h4>
+                            <p>• <strong>High Quantity Warnings:</strong> Flags quantities >50 for verification<br>
+                            • <strong>Duplicate Detection:</strong> Warns if same UPC scanned multiple times<br>
+                            • <strong>Edit History:</strong> Track changes made to items<br>
+                            • <strong>Undo Function:</strong> Reverse last scan if needed</p>
+                        </div>
+                        
+                        <h4 style="margin-top: 20px;">✅ Audit Trail:</h4>
+                        <p>Every scan timestamped, every edit tracked, complete accountability.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- UI Mockup: Export & Complete -->
+            <section>
+                <h2>📊 UI Flow: Export & Complete Audit</h2>
+                
+                <div style="display: flex; align-items: flex-start; gap: 40px;">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="nav-bar">📤 Complete Audit</div>
+                            
+                            <div class="stat-box">
+                                <strong>Audit Summary</strong><br>
+                                Store: Express Mart #5<br>
+                                Employee: John Maberry<br>
+                                Duration: 47 minutes<br>
+                                Items: 47 • Quantity: 312
+                            </div>
+                            
+                            <h4 style="margin: 15px 0;">Export Options:</h4>
+                            
+                            <button class="btn-primary" style="width: 100%; margin: 10px 0; text-align: left; padding: 15px;">
+                                📧 Email CSV Report<br>
+                                <small style="color: rgba(255,255,255,0.8);">Send to management team</small>
+                            </button>
+                            
+                            <button class="btn-secondary" style="width: 100%; margin: 10px 0; text-align: left; padding: 15px;">
+                                📱 AirDrop to iPad<br>
+                                <small>Transfer for immediate review</small>
+                            </button>
+                            
+                            <button class="btn-secondary" style="width: 100%; margin: 10px 0; text-align: left; padding: 15px;">
+                                💾 Save to Files<br>
+                                <small>Store locally or upload to cloud</small>
+                            </button>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin: 15px 0;">
+                                <h4>📋 Report Preview:</h4>
+                                <small style="font-family: monospace;">
+                                Store Name,Store ID,Employee,Date,Time,UPC,Product,Quantity<br>
+                                Express Mart #5,EM005,John Maberry,2026-04-21,14:15,012345678901,Coca-Cola 12oz,12<br>
+                                Express Mart #5,EM005,John Maberry,2026-04-21,14:16,012345678902,Pepsi 12oz,8<br>
+                                ...
+                                </small>
+                            </div>
+                            
+                            <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 15px; background: #28a745;">
+                                ✅ Complete & Finish Audit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>📊 Export & Delivery:</h3>
+                        <ul>
+                            <li><strong>Multiple Export Options</strong> - Email, AirDrop, Files app</li>
+                            <li><strong>Standardized CSV Format</strong> - Compatible with Excel/Google Sheets</li>
+                            <li><strong>Complete Audit Trail</strong> - All metadata included</li>
+                            <li><strong>Instant Delivery</strong> - Results available immediately</li>
+                            <li><strong>Local Backup</strong> - Copy saved on device</li>
+                        </ul>
+                        
+                        <div class="workflow-step">
+                            <h4>📋 CSV Report Contents:</h4>
+                            <p>• Store identification & employee info<br>
+                            • Complete item listing with UPCs<br>
+                            • Scan timestamps for audit trail<br>
+                            • Summary statistics and totals<br>
+                            • Notes and validation flags</p>
+                        </div>
+                        
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                            <h4 style="color: #28a745;">🎯 End Result:</h4>
+                            <p><strong>Management gets instant access</strong> to complete inventory data, replacing 2-4 week wait for third-party service.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features & Benefits -->
+            <section>
+                <h2>⭐ Simple & Powerful for HSO Operations</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📱 Zero Training Required</h4>
+                        <ul>
+                            <li><strong>iPhone interface</strong> HSO employees already know</li>
+                            <li><strong>Offline operation</strong> - works anywhere in store</li>
+                            <li><strong>Fast & familiar</strong> - no learning curve</li>
+                            <li><strong>Instant deployment</strong> to all HSO staff</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>⚡ Lightning-Fast Scanning</h4>
+                        <ul>
+                            <li><strong>3 seconds per item:</strong> Scan → Quantity → Next</li>
+                            <li><strong>Phone case scanner</strong> for one-handed operation</li>
+                            <li><strong>Manual backup</strong> if scanner fails</li>
+                            <li><strong>Real-time validation</strong> prevents errors</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>🎯 FSM Management Control</h4>
+                        <ul>
+                            <li><strong>Instant results</strong> to FSM management</li>
+                            <li><strong>Standardized process</strong> across all Express Marts</li>
+                            <li><strong>Real-time visibility</strong> into HSO operations</li>
+                            <li><strong>Audit on demand</strong> - FSM controls schedule</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>📊 Immediate Data Delivery</h4>
+                        <ul>
+                            <li><strong>CSV to FSM management</strong> instantly</li>
+                            <li><strong>Excel/Sheets compatibility</strong> for analysis</li>
+                            <li><strong>Complete audit trail</strong> with timestamps</li>
+                            <li><strong>No wait time</strong> - results in minutes, not weeks</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cost Comparison -->
+            <section>
+                <h2>💰 HSO Operational Cost: Current vs FSM Solution</h2>
+                
+                <div class="cost-comparison">
+                    <div class="cost-item cost-current">
+                        <h3>❌ Outsourced Service</h3>
+                        <h2>$5,000</h2>
+                        <p><strong>Per HSO store audit</strong></p>
+                        <ul style="text-align: left; margin-top: 20px;">
+                            <li>FSM waits 2-4 weeks for data</li>
+                            <li>No control over scheduling</li>
+                            <li>Variable audit quality</li>
+                            <li>Limited operational insight</li>
+                            <li>External vendor dependency</li>
+                        </ul>
+                        <div style="margin-top: 20px; padding: 10px; background: rgba(220,53,69,0.1); border-radius: 6px;">
+                            <strong>Annual HSO Cost: $60,000+</strong><br>
+                            <small>(12 Express Marts × quarterly)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="cost-item cost-new">
+                        <h3>✅ FSM Internal App</h3>
+                        <h2>$15,000</h2>
+                        <p><strong>One-time development</strong></p>
+                        <ul style="text-align: left; margin-top: 20px;">
+                            <li>FSM controls all scheduling</li>
+                            <li>Instant data to management</li>
+                            <li>Standardized HSO process</li>
+                            <li>Unlimited audit frequency</li>
+                            <li>Real-time operational insights</li>
+                        </ul>
+                        <div style="margin-top: 20px; padding: 10px; background: rgba(40,167,69,0.1); border-radius: 6px;">
+                            <strong>ROI: 3 months</strong><br>
+                            <small>Internal cost elimination</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 8px; border: 2px solid #28a745;">
+                        <h3 style="color: #28a745; margin: 0;">🎯 FSM Gets: $45K+ Savings + Operational Control</h3>
+                        <p style="margin: 10px 0 0;">Plus real-time visibility into HSO inventory operations</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Architecture -->
+            <section>
+                <h2>🏗️ Technical Architecture</h2>
+                
+                <div style="display: flex; gap: 40px;">
+                    <div style="flex: 1;">
+                        <h3>📱 Application Stack:</h3>
+                        <div class="workflow-step">
+                            <h4>Frontend: Native iOS (SwiftUI)</h4>
+                            <p>• iOS 15.0+ compatibility<br>
+                            • SwiftUI for modern interface<br>
+                            • Optimized for iPhone performance</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>Data: Local Storage + Export</h4>
+                            <p>• SQLite for offline operation<br>
+                            • UserDefaults for app preferences<br>
+                            • CSV export for data delivery</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>Hardware: Bluetooth Scanner</h4>
+                            <p>• HID keyboard mode integration<br>
+                            • Phone case scanner recommended<br>
+                            • Manual entry fallback</p>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>🔧 Development Approach:</h3>
+                        
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <h4>Phase 1: Working Prototype</h4>
+                            <p><strong>Timeline:</strong> April 21-29 (1 week)<br>
+                            <strong>Goal:</strong> Functional demo with core features</p>
+                        </div>
+                        
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <h4>Phase 2: Production Version</h4>
+                            <p><strong>Timeline:</strong> May 1-15 (2 weeks)<br>
+                            <strong>Goal:</strong> Polished app ready for deployment</p>
+                        </div>
+                        
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <h4>Phase 3: Deployment & Training</h4>
+                            <p><strong>Timeline:</strong> May 15-30 (2 weeks)<br>
+                            <strong>Goal:</strong> MV employees trained and using app</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Implementation Timeline -->
+            <section>
+                <h2>🚀 Fast HSO Deployment: 5 Weeks Total</h2>
+                
+                <div style="margin: 20px 0;">
+                    <div class="workflow-step" style="background: #fff3cd; border-color: #ffc107;">
+                        <h4>📋 This Week: Internal Approval (Apr 21-25)</h4>
+                        <ul>
+                            <li><strong>Mon-Tue:</strong> FSM leadership review and sign-off</li>
+                            <li><strong>Wed-Thu:</strong> HSO requirements alignment</li>
+                            <li><strong>Friday:</strong> Begin development immediately</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="workflow-step" style="background: #e3f2fd; border-color: #007AFF;">
+                        <h4>⚡ Week 2: Working Prototype (Apr 28 - May 2)</h4>
+                        <ul>
+                            <li><strong>Simple iPhone app:</strong> Familiar iOS interface</li>
+                            <li><strong>Bluetooth scanner:</strong> One-handed operation</li>
+                            <li><strong>Instant export:</strong> CSV to FSM management</li>
+                            <li><strong>Live demo:</strong> Prototype ready for HSO testing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="workflow-step" style="background: #e8f5e8; border-color: #28a745;">
+                        <h4>🔧 Week 3-4: Production Ready (May 5-16)</h4>
+                        <ul>
+                            <li><strong>Express Mart integration:</strong> Store list, product catalog</li>
+                            <li><strong>HSO field testing:</strong> Real store validation</li>
+                            <li><strong>Performance optimization:</strong> Fast scanning workflow</li>
+                            <li><strong>FSM reporting:</strong> Management dashboard integration</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="workflow-step" style="background: #f8d7da; border-color: #dc3545;">
+                        <h4>🎯 Week 5: Live Across All HSO Stores (May 19-23)</h4>
+                        <ul>
+                            <li><strong>Zero training deployment:</strong> iPhone app = instant familiarity</li>
+                            <li><strong>Hardware rollout:</strong> Scanner devices to HSO employees</li>
+                            <li><strong>All 12 Express Marts:</strong> Standardized process live</li>
+                            <li><strong>FSM control:</strong> Real-time inventory visibility</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <div class="stat-box">
+                        <h3>🎯 HSO Go-Live: May 23, 2026</h3>
+                        <p>All Express Mart locations using FSM-controlled inventory system</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Next Steps -->
+            <section>
+                <h2>🚀 Internal Decision & Fast Deployment</h2>
+                
+                <div style="display: flex; gap: 30px;">
+                    <div style="flex: 1;">
+                        <h3>✅ FSM Leadership Decisions (This Week):</h3>
+                        
+                        <div class="workflow-step">
+                            <h4>1. 📋 Internal Approval</h4>
+                            <p>• FSM leadership review and sign-off<br>
+                            • Confirm $15K development budget<br>
+                            • Approve 5-week HSO deployment</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>2. 📱 Simple Hardware Decision</h4>
+                            <p>• Order iPhone-compatible barcode scanners<br>
+                            • HSO employee device check (existing iPhones)<br>
+                            • Plan rollout to Express Mart locations</p>
+                        </div>
+                        
+                        <div class="workflow-step">
+                            <h4>3. 🗄️ HSO Data Access</h4>
+                            <p>• Express Mart product catalog (from existing POS)<br>
+                            • Store location list (12 Express Marts)<br>
+                            • Current HSO audit process notes</p>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1;">
+                        <h3>⚡ Ready for Immediate Start:</h3>
+                        
+                        <div style="background: #e8f5e8; padding: 20px; border-radius: 8px; border-left: 4px solid #28a745;">
+                            <h4>✅ All Planning Complete!</h4>
+                            <p><strong>Technical foundation ready:</strong></p>
+                            <ul>
+                                <li>✅ iPhone app specifications done</li>
+                                <li>✅ Simple UI design complete</li>
+                                <li>✅ Fast deployment plan ready</li>
+                                <li>✅ GitHub repository established</li>
+                                <li>✅ Development team available</li>
+                            </ul>
+                            
+                            <p style="margin-top: 15px;"><strong>Can start building this week upon FSM approval.</strong></p>
+                        </div>
+                        
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; border-left: 4px solid #007AFF; margin-top: 20px;">
+                            <h4>🎯 Key Success Factors:</h4>
+                            <ul>
+                                <li><strong>Zero training:</strong> iPhone = instant familiarity</li>
+                                <li><strong>Fast deployment:</strong> 5 weeks to all HSO stores</li>
+                                <li><strong>FSM control:</strong> Real-time operational visibility</li>
+                                <li><strong>Cost elimination:</strong> $45K+ annual savings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questions & Discussion -->
+            <section class="center">
+                <h1>💬 FSM Leadership Discussion</h1>
+                
+                <div style="text-align: left; max-width: 800px; margin: 0 auto;">
+                    <div class="workflow-step">
+                        <h3>🎯 Key Internal Decisions:</h3>
+                        <ul>
+                            <li><strong>Investment Approval:</strong> $15K development vs $60K annual outsourcing</li>
+                            <li><strong>Fast Timeline:</strong> 5-week deployment to all HSO locations acceptable?</li>
+                            <li><strong>Zero Training Approach:</strong> iPhone app = HSO employees ready immediately</li>
+                            <li><strong>Operational Control:</strong> FSM gets real-time visibility into HSO inventory</li>
+                            <li><strong>Simple Hardware:</strong> Order barcode scanners, deploy to Express Marts</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #e8f5e8; padding: 25px; border-radius: 8px; margin: 30px 0; text-align: center; border: 2px solid #28a745;">
+                        <h3 style="color: #28a745; margin: 0 0 15px;">🚀 Ready to Bring HSO Inventory In-House?</h3>
+                        <p style="font-size: 18px; margin: 0;">
+                            <strong>Eliminate external costs • Gain operational control • Get instant data • Deploy in 5 weeks</strong>
+                        </p>
+                    </div>
+                    
+                    <div style="background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        <h4 style="margin: 0 0 10px;">⚡ Bottom Line for FSM:</h4>
+                        <p style="margin: 0;">Simple iPhone app that HSO employees can use immediately, giving FSM complete control over Express Mart inventory operations while eliminating $45K+ in annual vendor costs.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'fast'
+        });
+    </script>
+</body>
+</html>
